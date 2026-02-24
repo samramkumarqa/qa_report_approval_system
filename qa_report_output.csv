@@ -1,0 +1,11 @@
+Issue ID,Description,Status
+5,Verify Forgot Password link,Approved
+8,Verify dashboard page load,Approved
+1,Verify login with valid credentials,Rejected
+2,Verify login with invalid password,Rejected
+3,Verify login with empty fields,Rejected
+4,Verify password masking,Rejected
+6,Verify logout functionality,Rejected
+7,Verify session timeout,Rejected
+9,Verify navigation menu links,Rejected
+10,Verify account lock after multiple failed attempts,Rejected
