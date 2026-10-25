@@ -1,0 +1,499 @@
+{
+ "totals": {
+  "tests": 44,
+  "failed": 21,
+  "passed": 23,
+  "skipped": 0,
+  "groups": 9,
+  "flaky_tests": 1
+ },
+ "by_category": {
+  "Product bug": 4,
+  "Test or locator issue": 9,
+  "Environment / infrastructure": 3,
+  "Test data issue": 3,
+  "Flaky test": 2
+ },
+ "llm_calls": 0,
+ "groups": [
+  {
+   "id": 1,
+   "category": "Test or locator issue",
+   "category_key": "test",
+   "method": "rule",
+   "confidence": 0.95,
+   "reason": "The element the test waits for never appeared",
+   "status": "Fixed",
+   "needs_review": false,
+   "summary": "TimeoutError: locator.click: Timeout 30000ms exceeded.",
+   "failures": 8,
+   "tests": [
+    "FR-03 \u203a TC-004: Verify checkout requires the first name",
+    "FR-03 \u203a TC-008: Verify checkout requires the last name",
+    "FR-03 \u203a TC-009: Verify checkout requires the postal code",
+    "FR-06 \u203a TC-013: Verify finishing the order shows the confirmation"
+   ],
+   "runs": [
+    "nightly-2026-10-21",
+    "nightly-2026-10-22"
+   ],
+   "next_step": "The test or its locator is out of date: fix it with the Playwright Test Fixer (get_failure_details, propose_fix).",
+   "example_error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByTestId('checkout-btn')\n\n  18 |     await cartPage.waitForPage();\n> 19 |     await cartPage.checkoutButton.click();"
+  },
+  {
+   "id": 2,
+   "category": "Product bug",
+   "category_key": "product",
+   "method": "rule",
+   "confidence": 0.95,
+   "reason": "The application showed a different value than the requirement says",
+   "status": "Still failing",
+   "needs_review": false,
+   "summary": "Error: expect(locator).toContainText(expected) failed",
+   "failures": 3,
+   "tests": [
+    "FR-06 \u203a TC-012: Verify the overview total includes 8% tax"
+   ],
+   "runs": [
+    "nightly-2026-10-21",
+    "nightly-2026-10-22",
+    "nightly-2026-10-23"
+   ],
+   "next_step": "Likely a real application bug: log it with the Jira Defect Assistant (draft_defect_from_test_failure).",
+   "example_error": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('total-label')\nExpected substring: \"Total: $32.39\"\nReceived string: \"Total: $29.99\"\nTimeout: 5000ms"
+  },
+  {
+   "id": 3,
+   "category": "Environment / infrastructure",
+   "category_key": "env",
+   "method": "rule",
+   "confidence": 0.95,
+   "reason": "The browser couldn't reach the application",
+   "status": "Fixed",
+   "needs_review": false,
+   "summary": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.swaglabs.test/",
+   "failures": 2,
+   "tests": [
+    "FR-01 \u203a TC-001: Verify successful login with valid credentials",
+    "FR-01 \u203a TC-002: Verify a locked out user cannot log in"
+   ],
+   "runs": [
+    "nightly-2026-10-22"
+   ],
+   "next_step": "The application or a dependency wasn't reachable: check the environment and services, then re-run.",
+   "example_error": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.swaglabs.test/\nCall log:\n  - navigating to \"https://staging.swaglabs.test/\", waiting until \"load\""
+  },
+  {
+   "id": 4,
+   "category": "Flaky test",
+   "category_key": "flaky",
+   "method": "history",
+   "confidence": 0.9,
+   "reason": "Failed in 2 of 3 runs without code changes (passed on retry)",
+   "status": "Still failing",
+   "needs_review": false,
+   "summary": "Error: expect(locator).toHaveText(expected) failed",
+   "failures": 2,
+   "tests": [
+    "FR-02 \u203a TC-003: Verify adding the backpack updates the cart badge"
+   ],
+   "runs": [
+    "nightly-2026-10-22",
+    "nightly-2026-10-23"
+   ],
+   "next_step": "Passes and fails without code changes: stabilise the waits/assertions or quarantine it until fixed.",
+   "example_error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByTestId('shopping-cart-badge')\nExpected string: \"1\"\nReceived string: \"\"\nTimeout: 5000ms"
+  },
+  {
+   "id": 5,
+   "category": "Test data issue",
+   "category_key": "data",
+   "method": "rule",
+   "confidence": 0.95,
+   "reason": "The test data the test needs isn't there",
+   "status": "Still failing",
+   "needs_review": false,
+   "summary": "Error: No test data for TC-011 in test-data/TestData.xlsx (sheet TestData)",
+   "failures": 2,
+   "tests": [
+    "FR-05 \u203a TC-011: Verify Reset App State empties the cart"
+   ],
+   "runs": [
+    "nightly-2026-10-22",
+    "nightly-2026-10-23"
+   ],
+   "next_step": "The test data is missing, stale or already used: refresh the data (e.g. test-data/TestData.xlsx or the seed script).",
+   "example_error": "Error: No test data for TC-011 in test-data/TestData.xlsx (sheet TestData)"
+  },
+  {
+   "id": 6,
+   "category": "Test or locator issue",
+   "category_key": "test",
+   "method": "rule",
+   "confidence": 0.95,
+   "reason": "The locator matches more than one element",
+   "status": "New",
+   "needs_review": false,
+   "summary": "Error: strict mode violation: getByTestId('product-sort-container') resolved to 2 elements:",
+   "failures": 1,
+   "tests": [
+    "FR-04 \u203a TC-010: Verify sorting by price low to high"
+   ],
+   "runs": [
+    "nightly-2026-10-23"
+   ],
+   "next_step": "The test or its locator is out of date: fix it with the Playwright Test Fixer (get_failure_details, propose_fix).",
+   "example_error": "Error: strict mode violation: getByTestId('product-sort-container') resolved to 2 elements:\n    1) <select class=\"product_sort_container\"> aka getByTestId('product-sort-container')\n    2) <select class=\"product_sort_container mobile\">"
+  },
+  {
+   "id": 7,
+   "category": "Product bug",
+   "category_key": "product",
+   "method": "rule",
+   "confidence": 0.95,
+   "reason": "The application's result differs from the expected result",
+   "status": "New",
+   "needs_review": false,
+   "summary": "java.lang.AssertionError: expected [201] but found [500]",
+   "failures": 1,
+   "tests": [
+    "createOrderReturns201"
+   ],
+   "runs": [
+    "api-tests-2026-10-23"
+   ],
+   "next_step": "Likely a real application bug: log it with the Jira Defect Assistant (draft_defect_from_test_failure).",
+   "example_error": "java.lang.AssertionError: expected [201] but found [500]\njava.lang.AssertionError: expected [201] but found [500]\n\tat org.testng.Assert.fail(Assert.java:110)\n\tat com.swaglabs.api.OrdersApiTest.createOrderReturns201(OrdersApiTest.java:42)"
+  },
+  {
+   "id": 8,
+   "category": "Environment / infrastructure",
+   "category_key": "env",
+   "method": "rule",
+   "confidence": 0.95,
+   "reason": "A network connection to the application or a service failed",
+   "status": "New",
+   "needs_review": false,
+   "summary": "java.net.ConnectException: Connection refused to payments.staging.swaglabs.test:443",
+   "failures": 1,
+   "tests": [
+    "refundOrder"
+   ],
+   "runs": [
+    "api-tests-2026-10-23"
+   ],
+   "next_step": "The application or a dependency wasn't reachable: check the environment and services, then re-run.",
+   "example_error": "java.net.ConnectException: Connection refused to payments.staging.swaglabs.test:443\njava.net.ConnectException: Connection refused\n\tat java.base/sun.nio.ch.Net.connect0(Native Method)"
+  },
+  {
+   "id": 9,
+   "category": "Test data issue",
+   "category_key": "data",
+   "method": "rule",
+   "confidence": 0.95,
+   "reason": "The test tried to create data that already exists",
+   "status": "New",
+   "needs_review": false,
+   "summary": "java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'qa.customer@example.com' for key 'customers.email'",
+   "failures": 1,
+   "tests": [
+    "createCustomer"
+   ],
+   "runs": [
+    "api-tests-2026-10-23"
+   ],
+   "next_step": "The test data is missing, stale or already used: refresh the data (e.g. test-data/TestData.xlsx or the seed script).",
+   "example_error": "java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'qa.customer@example.com' for key 'customers.email'"
+  }
+ ],
+ "flaky_tests": [
+  {
+   "test": "FR-02 \u203a TC-003: Verify adding the backpack updates the cart badge",
+   "file": "FR-02.spec.js",
+   "runs": 3,
+   "failed": 1,
+   "passed_on_retry": 1,
+   "passed": 1,
+   "failure_rate": 67
+  }
+ ],
+ "trend": [
+  {
+   "run": "nightly-2026-10-21",
+   "tests": 13,
+   "failed": 5,
+   "pass_rate": 61.5,
+   "Product bug": 1,
+   "Test or locator issue": 4,
+   "Environment / infrastructure": 0,
+   "Test data issue": 0,
+   "Flaky test": 0
+  },
+  {
+   "run": "nightly-2026-10-22",
+   "tests": 13,
+   "failed": 9,
+   "pass_rate": 30.8,
+   "Product bug": 1,
+   "Test or locator issue": 4,
+   "Environment / infrastructure": 2,
+   "Test data issue": 1,
+   "Flaky test": 1
+  },
+  {
+   "run": "nightly-2026-10-23",
+   "tests": 13,
+   "failed": 4,
+   "pass_rate": 69.2,
+   "Product bug": 1,
+   "Test or locator issue": 1,
+   "Environment / infrastructure": 0,
+   "Test data issue": 1,
+   "Flaky test": 1
+  },
+  {
+   "run": "api-tests-2026-10-23",
+   "tests": 5,
+   "failed": 3,
+   "pass_rate": 40.0,
+   "Product bug": 1,
+   "Test or locator issue": 0,
+   "Environment / infrastructure": 1,
+   "Test data issue": 1,
+   "Flaky test": 0
+  }
+ ],
+ "failures": [
+  {
+   "run": "nightly-2026-10-21",
+   "test": "FR-03 \u203a TC-004: Verify checkout requires the first name",
+   "file": "FR-03.spec.js",
+   "status": "failed",
+   "category": "Test or locator issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 1,
+   "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+  },
+  {
+   "run": "nightly-2026-10-21",
+   "test": "FR-03 \u203a TC-008: Verify checkout requires the last name",
+   "file": "FR-03.spec.js",
+   "status": "failed",
+   "category": "Test or locator issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 1,
+   "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+  },
+  {
+   "run": "nightly-2026-10-21",
+   "test": "FR-03 \u203a TC-009: Verify checkout requires the postal code",
+   "file": "FR-03.spec.js",
+   "status": "failed",
+   "category": "Test or locator issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 1,
+   "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+  },
+  {
+   "run": "nightly-2026-10-21",
+   "test": "FR-06 \u203a TC-012: Verify the overview total includes 8% tax",
+   "file": "FR-06.spec.js",
+   "status": "failed",
+   "category": "Product bug",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 2,
+   "error": "Error: expect(locator).toContainText(expected) failed"
+  },
+  {
+   "run": "nightly-2026-10-21",
+   "test": "FR-06 \u203a TC-013: Verify finishing the order shows the confirmation",
+   "file": "FR-06.spec.js",
+   "status": "failed",
+   "category": "Test or locator issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 1,
+   "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+  },
+  {
+   "run": "nightly-2026-10-22",
+   "test": "FR-01 \u203a TC-001: Verify successful login with valid credentials",
+   "file": "FR-01.spec.js",
+   "status": "failed",
+   "category": "Environment / infrastructure",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 3,
+   "error": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.swaglabs.test/"
+  },
+  {
+   "run": "nightly-2026-10-22",
+   "test": "FR-01 \u203a TC-002: Verify a locked out user cannot log in",
+   "file": "FR-01.spec.js",
+   "status": "failed",
+   "category": "Environment / infrastructure",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 3,
+   "error": "Error: page.goto: net::ERR_CONNECTION_REFUSED at https://staging.swaglabs.test/"
+  },
+  {
+   "run": "nightly-2026-10-22",
+   "test": "FR-02 \u203a TC-003: Verify adding the backpack updates the cart badge",
+   "file": "FR-02.spec.js",
+   "status": "failed",
+   "category": "Flaky test",
+   "method": "history",
+   "confidence": 0.9,
+   "group": 4,
+   "error": "Error: expect(locator).toHaveText(expected) failed"
+  },
+  {
+   "run": "nightly-2026-10-22",
+   "test": "FR-03 \u203a TC-004: Verify checkout requires the first name",
+   "file": "FR-03.spec.js",
+   "status": "failed",
+   "category": "Test or locator issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 1,
+   "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+  },
+  {
+   "run": "nightly-2026-10-22",
+   "test": "FR-03 \u203a TC-008: Verify checkout requires the last name",
+   "file": "FR-03.spec.js",
+   "status": "failed",
+   "category": "Test or locator issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 1,
+   "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+  },
+  {
+   "run": "nightly-2026-10-22",
+   "test": "FR-03 \u203a TC-009: Verify checkout requires the postal code",
+   "file": "FR-03.spec.js",
+   "status": "failed",
+   "category": "Test or locator issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 1,
+   "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+  },
+  {
+   "run": "nightly-2026-10-22",
+   "test": "FR-05 \u203a TC-011: Verify Reset App State empties the cart",
+   "file": "FR-05.spec.js",
+   "status": "failed",
+   "category": "Test data issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 5,
+   "error": "Error: No test data for TC-011 in test-data/TestData.xlsx (sheet TestData)"
+  },
+  {
+   "run": "nightly-2026-10-22",
+   "test": "FR-06 \u203a TC-012: Verify the overview total includes 8% tax",
+   "file": "FR-06.spec.js",
+   "status": "failed",
+   "category": "Product bug",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 2,
+   "error": "Error: expect(locator).toContainText(expected) failed"
+  },
+  {
+   "run": "nightly-2026-10-22",
+   "test": "FR-06 \u203a TC-013: Verify finishing the order shows the confirmation",
+   "file": "FR-06.spec.js",
+   "status": "failed",
+   "category": "Test or locator issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 1,
+   "error": "TimeoutError: locator.click: Timeout 30000ms exceeded."
+  },
+  {
+   "run": "nightly-2026-10-23",
+   "test": "FR-02 \u203a TC-003: Verify adding the backpack updates the cart badge",
+   "file": "FR-02.spec.js",
+   "status": "flaky",
+   "category": "Flaky test",
+   "method": "history",
+   "confidence": 0.9,
+   "group": 4,
+   "error": "Error: expect(locator).toHaveText(expected) failed"
+  },
+  {
+   "run": "nightly-2026-10-23",
+   "test": "FR-04 \u203a TC-010: Verify sorting by price low to high",
+   "file": "FR-04.spec.js",
+   "status": "failed",
+   "category": "Test or locator issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 6,
+   "error": "Error: strict mode violation: getByTestId('product-sort-container') resolved to 2 elements:"
+  },
+  {
+   "run": "nightly-2026-10-23",
+   "test": "FR-05 \u203a TC-011: Verify Reset App State empties the cart",
+   "file": "FR-05.spec.js",
+   "status": "failed",
+   "category": "Test data issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 5,
+   "error": "Error: No test data for TC-011 in test-data/TestData.xlsx (sheet TestData)"
+  },
+  {
+   "run": "nightly-2026-10-23",
+   "test": "FR-06 \u203a TC-012: Verify the overview total includes 8% tax",
+   "file": "FR-06.spec.js",
+   "status": "failed",
+   "category": "Product bug",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 2,
+   "error": "Error: expect(locator).toContainText(expected) failed"
+  },
+  {
+   "run": "api-tests-2026-10-23",
+   "test": "createOrderReturns201",
+   "file": "com.swaglabs.api.OrdersApiTest",
+   "status": "failed",
+   "category": "Product bug",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 7,
+   "error": "java.lang.AssertionError: expected [201] but found [500]"
+  },
+  {
+   "run": "api-tests-2026-10-23",
+   "test": "refundOrder",
+   "file": "com.swaglabs.api.OrdersApiTest",
+   "status": "failed",
+   "category": "Environment / infrastructure",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 8,
+   "error": "java.net.ConnectException: Connection refused to payments.staging.swaglabs.test:443"
+  },
+  {
+   "run": "api-tests-2026-10-23",
+   "test": "createCustomer",
+   "file": "com.swaglabs.api.CustomersApiTest",
+   "status": "failed",
+   "category": "Test data issue",
+   "method": "rule",
+   "confidence": 0.95,
+   "group": 9,
+   "error": "java.sql.SQLIntegrityConstraintViolationException: Duplicate entry 'qa.customer@example.com' for key 'customers.email'"
+  }
+ ]
+}

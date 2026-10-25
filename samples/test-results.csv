@@ -1,0 +1,16 @@
+test,module,status,error,defect,severity
+TC-001 Login with valid credentials,Login,passed,,,
+TC-002 Locked out user sees error,Login,passed,,,
+TC-003 Add backpack updates cart badge,Cart,failed,Cart badge shows nothing after adding an item,SWAG-212,Medium
+TC-004 Checkout requires first name,Checkout,passed,,,
+TC-005 Product details page opens,Catalogue,passed,,,
+TC-006 Logout returns to login,Menu,passed,,,
+TC-007 Remove item updates badge,Cart,passed,,,
+TC-008 Checkout requires last name,Checkout,passed,,,
+TC-009 Checkout requires postal code,Checkout,passed,,,
+TC-010 Sort by price low to high,Catalogue,failed,Items are sorted by name instead of price,SWAG-219,Medium
+TC-011 Reset App State empties cart,Menu,blocked,No test data for TC-011,,
+TC-012 Overview total includes 8% tax,Checkout,failed,Total shows $29.99 instead of $32.39 (tax missing),SWAG-207,High
+TC-013 Finish order shows confirmation,Checkout,passed,,,
+TC-014 Pages load within 3 seconds,Performance,passed,,,
+TC-015 Works on Safari,Compatibility,skipped,Safari runner not available,,

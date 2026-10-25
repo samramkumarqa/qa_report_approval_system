@@ -1,5 +1,8 @@
+.venv/
 __pycache__/
 *.pyc
 .env
-venv/
-.streamlit/
+.streamlit/secrets.toml
+reviews.db*
+.DS_Store
+.pytest_cache/
